@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Message for you</title>
+<meta name="claude:search" content="A cute apology page for Rishika. She opens a note, reads it, and picks a sweet reply. Light pink and blood red with pink roses.">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Nunito:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffd6e3;--paper:#fff5f8;--ink:#4a0712;--red:#8a0303;--on:#fff;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#4a0008;--paper:#ffe3ec}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#4a0008;--paper:#ffe3ec}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 1.08rem/1.6 Nunito,sans-serif;display:grid;place-items:center}
+main{position:relative;box-sizing:border-box;width:min(29rem,86vw);margin:2.5rem 0;padding:2.5rem 1.4rem;background:var(--paper);border:5px solid var(--red);border-radius:2rem;text-align:center}
+h1{font:700 3rem/1.1 Caveat,cursive;color:var(--red);margin:0 0 1rem}
+button{display:block;width:100%;font:800 1rem Nunito,sans-serif;padding:.8rem;margin-top:.7rem;border-radius:2rem;border:2px solid var(--red);background:var(--red);color:var(--on);cursor:pointer}
+button+button{background:#ffc2d6;color:var(--ink)}
+.send{display:block;margin-top:.7rem;padding:.8rem;border-radius:2rem;background:var(--red);color:var(--on);font-weight:800;text-decoration:none}
+.rose{position:absolute;width:4.5rem;height:4.5rem}
+.face{font-size:3.5rem;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) scale(1.08)}}
+@media(prefers-reduced-motion:reduce){.face{animation:none}}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="r" viewBox="0 0 60 60">
+    <ellipse cx="11" cy="47" rx="11" ry="5" fill="#4f8a4b" transform="rotate(-35 11 47)"/>
+    <ellipse cx="48" cy="49" rx="11" ry="5" fill="#4f8a4b" transform="rotate(35 48 49)"/>
+    <circle cx="30" cy="30" r="21" fill="#ff8fb3"/>
+    <path d="M14 30c2 20 30 20 32-1M19 27c1-17 25-16 23 3-2 13-19 11-17 0 1-8 13-7 11 1" fill="none" stroke="#c93b6b" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+</svg>
+<main aria-live="polite">
+  <svg class="rose" style="top:-2rem;left:-1.5rem"><use href="#r"/></svg>
+  <svg class="rose" style="top:-2rem;right:-1.5rem"><use href="#r"/></svg>
+  <svg class="rose" style="bottom:-2rem;left:-1.5rem"><use href="#r"/></svg>
+  <svg class="rose" style="bottom:-2rem;right:-1.5rem"><use href="#r"/></svg>
+  <div class="face" aria-hidden="true">💌</div>
+  <section id="a">
+    <h1>Rishika…</h1>
+    <p>I have something to tell you. Will you read it?</p>
+    <button onclick="show('b')">Open my note 🎀</button>
+  </section>
+  <section id="b" hidden>
+    <h1>I’m sorry, Rishika</h1>
+    <p>Since normal texts clearly have a habit of disappearing into the void, I decided to build an entire page just to say hey, properly.</p>
+    <p>No big speech here. I just wanted to check in and say sorry if I made any mistakes or made things feel a little overwhelming on my end.</p><p>Take all the time you need to recharge. I’m right here whenever you feel like talking again.</p>
+    <button onclick="show('c')">Okay, I forgive you 🥰</button>
+    <button onclick="show('d')">Forgiven, but you owe me a treat 🍫</button>
+    <button onclick="show('e')">Hmm, convince me a little more 😌</button>
+  </section>
+  <section id="c" hidden>
+    <h1>Yayyy!</h1>
+    <p>You just made my whole day. One giant hug is waiting for you. Let me know 💗</p><a class="send" target="_blank" rel="noopener" href="https://wa.me/?text=Okay%2C%20I%20forgive%20you%20%F0%9F%A5%B0">Send my reply 💌</a>
+  </section>
+  <section id="d" hidden>
+    <h1>Deal!</h1>
+    <p>Treat, hug and my full attention. Send me your order 🍰</p><a class="send" target="_blank" rel="noopener" href="https://wa.me/?text=Forgiven%2C%20but%20you%20owe%20me%20a%20treat%20%F0%9F%8D%AB">Send my reply 💌</a>
+  </section>
+  <section id="e" hidden>
+    <h1>Fair enough</h1>
+    <p>You’re worth the effort. Tell me what would help, and I’ll listen properly 🌷</p><a class="send" target="_blank" rel="noopener" href="https://wa.me/?text=Hmm%2C%20convince%20me%20a%20little%20more%20%F0%9F%98%8C">Send my reply 💌</a>
+    <button onclick="show('b')">Read the note again</button>
+  </section>
+</main>
+<script>
+function show(id){document.querySelectorAll('section').forEach(s=>s.hidden=s.id!==id);document.querySelector('.face').textContent={b:'🥺',c:'🥰',d:'😋',e:'🐻'}[id]}
+</script>
+</body>
+</html>
